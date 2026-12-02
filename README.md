@@ -10,7 +10,7 @@ This is a repository for Go SDK compatibility. However, this is not, and will ne
 
 Some strange and seemingly inexplicable bugs may appear on older operating systems at any time, of course, most of the time they will not. If one does appear, however, please remember that some of these issues are things that should really be fixed by Go itself.
 
-We will honor our compatibility commitments, subject to applicable conditions. We will do our best to keep basic functionality working on older operating systems, including building the SDK and compiling a Go binary. However, **CGO compatibility is not guaranteed**, and **the race detector is known not to work and will not be fixed**.
+We will honor our compatibility commitments, subject to applicable conditions. We will do our best to keep basic functionality working on older operating systems, including building the SDK and compiling a Go binary. However, **CGO compatibility and FIPS 140 mode are not guaranteed**, and **the race detector is known not to work and will not be fixed**.
 
 We provide compatibility support so that existing systems can keep running a newer Go than Go expected. **This is not an encouragement to continue using an unsupported operating system.**
 
@@ -41,7 +41,7 @@ Since Go 1.27, the baselines of the compatibility are:
 - Windows 8.1 with April 2014 Update (KB2919355)
 - Windows Server 2012 R2 with April 2014 Update (KB2919355)
 
-The decision is based on both security concern and API modernization. Even though the updates mentioned are the baselines, you still need to install additional updates to keep better functionality and security for the OS, especially preventing known attacks in wild for all OSes. Installing several key updates may also work, but compatibility may drift when upstream making changes.
+The decision is based on both security concern and API modernization, and the baseline has been backed by real-world evidence in 2023. Even though the updates mentioned are the baselines, you still need to install additional updates to keep better functionality and security for the OS, especially preventing known attacks in wild for all OSes. Installing several key updates may also work, but compatibility may drift when upstream making changes.
 
 ### Legacy-system notes
 
@@ -56,6 +56,13 @@ Updates below are recommended besides the baseline requirements:
 - .NET Framework updates: This enable correct TLS 1.2 support in .NET Framework applications correctly in older OSes.
   - .NET Framework 4.5.1 or 4.5.2 (Windows Server 2012 R2, Windows Server 2012, Windows 8.1): Install at least latest updates for 4.5.1 or 4.5.2 as a baseline.
   - .NET Framework 4.6.2 (Windows Server 2008 R2 SP1, Windows 7 SP1): TLS 1.2 is correctly supported in .NET Framework since 4.6.2.
+- MS17-010:
+  - KB4012212 (Security-only update)/ KB4012215 (Monthly Rollup): Windows Server 2008 R2 SP1, Windows 7 SP1
+  - KB4012214 (Security-only update)/ KB4012217 (Monthly Rollup): Windows Server 2012
+  - KB4012213 (Security-only update)/ KB4012216 (Monthly Rollup): Windows Server 2012 R2, Windows 8.1
+    - KB4012213 requires KB3021910 and KB2919355 installed before
+- CVE-2019-0708:
+  - KB4499175 (Security-only update)/ KB4499164 (Monthly Rollup): Windows Server 2008 R2 SP1, Windows 7 SP1
 
 For detailed compatibility notes, you can find in the detailed ReadMe.
 

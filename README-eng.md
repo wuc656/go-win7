@@ -12,7 +12,7 @@ This is a repository for Go SDK compatibility. However, this is not, and will ne
 
 Some strange and seemingly inexplicable bugs may appear on older operating systems at any time, of course, most of the time they will not. If one does appear, however, please remember that some of these issues are things that should really be fixed by Go itself.
 
-We will honor our compatibility commitments, subject to applicable conditions. We will do our best to keep basic functionality working on older operating systems, including building the SDK and compiling a Go binary. However, **CGO compatibility is not guaranteed**, and **the race detector is known not to work and will not be fixed**.
+We will honor our compatibility commitments, subject to applicable conditions. We will do our best to keep basic functionality working on older operating systems, including building the SDK and compiling a Go binary. However, **CGO compatibility and FIPS 140 mode are not guaranteed**, and **the race detector is known not to work and will not be fixed**.
 
 We provide compatibility support so that existing systems can keep running a newer Go than Go expected. **This is not an encouragement to continue using an unsupported operating system.**
 
@@ -38,6 +38,7 @@ Testing environment:
   - This change of system requirement is for both security and API modernization. **Installing additional updates is still required** for better security and system functionality, like update for blocking EternalBlue.
   - *Only installing several key updates may also work, but compatibility may drift due to not-guaranteed upstream changes.*
   - *If the system can run Chrome 109 normally, the SDK and binaries compiled from the SDK should be running normally. This is an informal compatibility indicator*
+  - The proposed baseline is backed by real-world compatibility evidence. Go introduced a breaking runtime change involving `LoadLibraryEx` in Go 1.21.0 (August 2023), technically affecting Windows 7 compatibility. However, most real-world systems already had the relevant updates installed, allowing Go 1.21.0–1.21.4 to largely avoid widespread compatibility issues despite the underlying incompatibility. This changed with Go 1.21.5 (December 2023), which switched Windows cryptographic random number generation from `RtlGenRandom` to `ProcessPrng` and triggered widespread compatibility reports. These developments demonstrated the limitations of maintaining compatibility with outdated Windows 7 installations. We therefore decided to raise the system baseline to strike a practical balance between system readiness and compatibility.
 - **Race Detector does not work on Windows 7 since Go 1.21.** This is a widespread problem which needs fixing for all Go 1.N (N>20). Due to the late report, and side-effects may occur after the fixing, this issue will not be fixed.
 
 ### Standard patches / Legacy patches
@@ -183,6 +184,7 @@ Current situation: In reality, `RtlGenRandom` has a known security issue related
 
 - Lock SDK to a local one and never download a different one (new deployment only)
 - Remove PEB hack for long path support (adapted from Microsoft Go)
+- Partial fallback to `KUSER_SHARED_DATA.InterruptTime` when `QueryInterruptTimePrecise` is not available
 - Fix PE header locking on minimum Windows NT 10.0
 - Use `BCryptGenRandom` as a compatible substitution of `ProcessPrng`
 - Fix removed console handle workaround for legacy Windows
